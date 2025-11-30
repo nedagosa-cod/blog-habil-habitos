@@ -4,7 +4,7 @@ import Secciones from "./components/Secciones";
 
 export default function Home() {
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen relative">
       <Hero />
       <Secciones />
       <CTA />

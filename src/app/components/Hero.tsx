@@ -1,16 +1,17 @@
+import { Atom, BadgeDollarSign, BookOpen } from "lucide-react";
 import Link from "next/link";
 
 export default function Hero() {
   return (
-    <section className="w-full py-20 h-screen flex items-center justify-center">
-      <div className="max-w-6xl mx-auto px-6 flex flex-col lg:flex-row items-center gap-12">
+    <section className="w-full  h-dvh md:h-screen flex items-center justify-center ">
+      <div className="max-w-6xl mx-auto px-6 flex flex-col items-center gap-12">
         {/* Left Text */}
-        <div className="flex-1 text-center lg:text-left">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 leading-tight">
+        <div className="flex-1 text-center lg:text-left justify-center items-center  flex flex-col">
+          <h1 className="text-6xl md:text-8xl font-bold tracking-tight mb-6 bg-clip-text text-transparent bg-linear-to-r from-foreground to-foreground/70 text-center">
             Hábitos para hombres modernos
           </h1>
 
-          <p className="mt-4 text-lg text-gray-600 max-w-xl">
+          <p className="mt-4 text-xl md:text-2xl text-gray-600 max-w-2xl text-center dark:text-gray-400">
             Estilo, cuidado personal y bienestar sin complicaciones. Guías
             claras, basadas en ciencia y fáciles de aplicar.
           </p>
@@ -24,28 +25,26 @@ export default function Hero() {
             </Link>
 
             <Link
-              href="#sobre"
+              href={"/habitos"}
               className="px-8 py-3 border border-gray-400 rounded-xl font-semibold text-gray-700 hover:bg-gray-200 transition"
             >
               Aprender más
             </Link>
           </div>
         </div>
-
-        {/* Right Image / Illustration */}
-        <div className="flex-1 flex justify-center">
-          <div className="w-64 h-64 bg-gray-300 rounded-3xl shadow-inner" />
-
-          {/* 
-            Reemplaza esto por una <Image /> de Next.js, ej:
-            <Image
-              src="/hero-img.png"
-              alt="Hombre moderno estilo minimalista"
-              width={350}
-              height={350}
-              className="rounded-2xl shadow-lg"
-            />
-          */}
+        <div className="flex items-center gap-8 mt-8">
+          <span className="text-gray-400 flex items-center gap-2">
+            <Atom className="w-4 h-4 text-purple-500" />
+            Blog de hábitos
+          </span>
+          <span className="text-gray-400 flex items-center gap-2">
+            <BadgeDollarSign className="w-4 h-4 text-green-500" />
+            Gratis
+          </span>
+          <span className="text-gray-400 flex items-center gap-2">
+            <BookOpen className="w-4 h-4 text-blue-500" />
+            Artículos
+          </span>
         </div>
       </div>
     </section>

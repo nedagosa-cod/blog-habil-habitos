@@ -59,12 +59,11 @@ export default async function SlugLayout({
   const { slug } = await params;
 
   return (
-    <>
+    <div className="relative">
       {slug === "oler-bien-siempre" && <FAQSchema />}
       {slug === "hiperhidrosis" && <FAQSchemaHiperhidrosis />}
       {slug === "cuidado-piel-hombre" && <FAQSchemaCuidadoPielHombre />}
       {children}
-    </>
+    </div>
   );
 }
-

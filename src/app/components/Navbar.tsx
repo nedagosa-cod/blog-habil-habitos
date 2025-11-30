@@ -1,49 +1,60 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { ModeToggle } from "./ThemeToggle";
+import { Atom, HomeIcon } from "lucide-react";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="sticky top-0 z-50 bg-white border-b border-gray-200 shadow-sm">
+    <nav className="sticky top-0 z-50 bg-background border-b border-gray-200 shadow-sm dark:border-gray-800">
       <div className="max-w-7xl mx-auto px-6">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
           <Link
             href="/"
-            className="flex items-center space-x-2 text-xl font-bold text-gray-900 hover:text-gray-700 transition"
+            className="flex items-center space-x-2 text-xl font-bold text-gray-900 hover:text-gray-700 transition font-serif dark:text-white "
           >
-            <span>Hábil habitos</span>
+            <Image
+              src="/images/logo.webp"
+              alt="Hábil habitos"
+              width={100}
+              height={100}
+              className="w-12 h-12 dark:invert invert-0"
+            />
+            <span className="text-2xl sm:text-3xl font-bold border-b-2 border-gray-900 dark:border-white">
+              HÁBIL HÁBITOS
+            </span>
           </Link>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
             <Link
               href="/"
-              className="text-gray-700 hover:text-gray-900 font-medium transition"
+              className="text-gray-700 hover:text-gray-900 font-medium transition dark:text-white flex items-center gap-2"
             >
+              <HomeIcon className="w-4 h-4" />
               Inicio
             </Link>
             <Link
               href="/habitos"
-              className="text-gray-700 hover:text-gray-900 font-medium transition"
+              className="text-gray-700 hover:text-gray-900 font-medium transition dark:text-white flex items-center gap-2"
             >
+              <Atom className="w-4 h-4" />
               Guía de Hábitos
             </Link>
             <Link
-              href="/habitos/oler-bien-siempre"
-              className="text-gray-700 hover:text-gray-900 font-medium transition"
-            >
-              Oler Bien Siempre
-            </Link>
-            <Link
               href="/habitos#categorias"
-              className="px-4 py-2 bg-gray-900 text-white rounded-lg font-semibold hover:bg-gray-800 transition"
+              className="px-4 py-2 bg-gray-900 text-white rounded-lg font-semibold hover:bg-gray-800 transition dark:text-white"
             >
               Explorar
             </Link>
+            <div className="flex items-center space-x-2">
+              <ModeToggle />
+            </div>
           </div>
 
           {/* Mobile Menu Button */}
@@ -88,13 +99,7 @@ export default function Navbar() {
               >
                 Guía de Hábitos
               </Link>
-              <Link
-                href="/habitos/oler-bien-siempre"
-                onClick={() => setIsOpen(false)}
-                className="text-gray-700 hover:text-gray-900 font-medium transition py-2"
-              >
-                Oler Bien Siempre
-              </Link>
+              <ModeToggle />
               <Link
                 href="/habitos#categorias"
                 onClick={() => setIsOpen(false)}
